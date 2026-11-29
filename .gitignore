@@ -1,0 +1,13 @@
+node_modules/
+*.tsbuildinfo
+
+# Секрети: справжні ключі лише тут, у git потрапляє тільки .env.example
+.env
+.env.*
+!.env.example
+
+# Генеровані артефакти: будуються командами з README
+data/index.json
+reports/
+
+.DS_Store
