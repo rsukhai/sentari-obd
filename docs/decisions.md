@@ -19,6 +19,8 @@
 | `src/search/chunk.ts`, `bm25.ts`, `rrf.ts`, `store.ts` (з `src/rag/`) | [`c9d78c8d`](https://github.com/rsukhai/sentari/commit/c9d78c8d940bea3af2cbdd447c8016b25eb869ce) — останній коміт теки | лише коментарі |
 | `src/search/search.ts` | той самий | топ-3 замість топ-5; власний косинус замість пакета `ai` |
 | `src/search/embed.ts` | той самий | адреса й модель з `src/models.ts`; таймаут 120 с; прибрано лічильники |
+| `src/agent-loop/loop.ts`, `adapters.ts` (з `src/agent/`) | [`d6c6c64a`](https://github.com/rsukhai/sentari/commit/d6c6c64a5df828f0b66dc3e02a811e1a80c4aafd) | перевірка відповіді функцією; зупинка `provider-error` і таймаут; захист від винятку інструмента; траса; власний API Ollama замість Messages-форми |
+| `src/cost.ts` | [`cda3d47d`](https://github.com/rsukhai/sentari/commit/cda3d47d4970f700c2ef01f26eca39d0384195ea) | лишено облік і ціну; `cachedTokens` може бути `null` |
 | `data/docs/` (з `data/obd/`) | [`64c28feb`](https://github.com/rsukhai/sentari/commit/64c28feb44f7f1b1a1a15522480aa85bb77276f9) | без змін |
 
 ## Ліцензії й джерела
