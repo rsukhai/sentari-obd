@@ -36,7 +36,7 @@ export interface Chunk {
 
 /** Нормалізація — частина індексу. Змінили її — перебудуйте індекс. */
 export function normalize(raw: string): string {
-  return raw.replace(/^﻿/, '').replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '');
+  return raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '');
 }
 
 interface Span {
