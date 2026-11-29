@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
+import { SYSTEM_PROMPT } from '../src/structured/prompt';
 import { validateReport } from '../src/structured/report';
 import { createTools } from '../src/structured/tools';
 import { summarize } from '../src/obd/summary';
@@ -27,6 +28,18 @@ describe('звіт', () => {
 
   test('не JSON відхиляється', () => {
     expect(validateReport('the car is fine', served).ok).toBe(false);
+  });
+});
+
+describe('регресія прогону 1', () => {
+  test('в інструкції моделі немає прикладу ідентифікатора', () => {
+    expect(SYSTEM_PROMPT).not.toMatch(/[a-z0-9-]+#\d{4}/i);
+  });
+
+  test('без жодного пошуку відхилення велить викликати search_docs', () => {
+    const r = validateReport(JSON.stringify(good), new Set());
+    expect(r).toMatchObject({ ok: false });
+    if (!r.ok) expect(r.message).toContain('Call the search_docs tool');
   });
 });
 

@@ -36,6 +36,9 @@ export function validateReport(text: string, served: ReadonlySet<string>): Valid
   // модель часто пише id у квадратних дужках, як у фрагментах
   const citations = r.citations.map((c) => c.replace(/^\[|\]$/g, ''));
   const problems: string[] = [];
+  if (r.status === 'diagnosed' && served.size === 0) {
+    return { ok: false, message: 'You have not called search_docs yet, so you have no fragment ids. Call the search_docs tool now, then answer.' };
+  }
   if (r.status === 'diagnosed') {
     if (r.urgency === null) problems.push('status "diagnosed" requires urgency');
     if (citations.length === 0) problems.push('status "diagnosed" requires at least one citation: call search_docs and cite a fragment id');

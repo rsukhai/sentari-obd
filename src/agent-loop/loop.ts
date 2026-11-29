@@ -123,7 +123,8 @@ export async function runAgentLoop<T>(o: LoopOptions<T>): Promise<LoopResult<T>>
       }
       invalidOutputs += 1;
       o.trace.add({ type: 'invalid-output', step, message: checked.message });
-      messages.push({ role: 'user', text: `Your answer was rejected:\n${checked.message}\nReply with the corrected JSON only.` });
+      // не вимагаємо «лише JSON»: щоб виправитись, моделі може знадобитись інструмент
+      messages.push({ role: 'user', text: `Your answer was rejected:\n${checked.message}` });
       continue;
     }
 
