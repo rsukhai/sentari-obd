@@ -45,7 +45,7 @@ const readRows = (name: string): Row[] =>
 
 function writeReport(): void {
   const runs = new Map<string, Row[]>();
-  for (const name of ['local', 'cloud', 'baseline']) {
+  for (const name of ['local-v1', 'local', 'cloud', 'baseline']) {
     const rows = readRows(name);
     if (rows.length) runs.set(name, rows);
   }

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "commit": "048520b",
+  "queries": 14,
+  "embedder": "ollama:embeddinggemma-2:270m",
+  "branches": [
+    {
+      "name": "hybrid",
+      "recallAt3": 1,
+      "mrr": 0.9642857142857143
+    },
+    {
+      "name": "bm25",
+      "recallAt3": 1,
+      "mrr": 0.8928571428571429
+    },
+    {
+      "name": "vector",
+      "recallAt3": 1,
+      "mrr": 0.9642857142857143
+    }
+  ]
+}
