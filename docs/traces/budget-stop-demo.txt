@@ -1,0 +1,4 @@
+$ npm run dev -- data/sample/eval/q05.csv --budget 500   (commit 79ad3c0, 2026-11-29)
+Звіту немає: зупинено: token-budget
+model qwen3:4b · steps 1 · tokens in 642 / out 3648 · 55.8 s · trace reports/2026-11-29T21-56-31-799Z-local.jsonl
+exit 1

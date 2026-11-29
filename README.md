@@ -1,5 +1,8 @@
 # Sentari OBD
 
+Асистент, який читає лог автомобіля, знятий через OBD-II, і пояснює водієві, що не так і чи
+можна їхати далі.
+
 Курсова робота з дисципліни «Агентна інженерія та побудова систем з ШІ-агентами»
 (IT STEP University, 2026/2027). Автор: Роман Сухай.
 
@@ -35,7 +38,7 @@
 
 Словник кодів несправностей без моделі: прочитати коди з логу й перекласти їх у
 несправність і терміновість, на параметри не дивитись. Це те, що водій робить сьогодні, —
-шукає код в інтернеті. Прогін на тому самому наборі: `npm run evals -- --profile baseline`.
+шукає код в інтернеті. Прогін: `npm run evals -- --profile baseline`.
 
 ## Три компоненти курсу
 
@@ -44,3 +47,77 @@
 | Структуровані виводи та виклик інструментів | `src/structured/` | інструменти читають лог і довідник кодів; звіт приймається лише за схемою |
 | Власний агентний цикл | `src/agent-loop/` | веде модель крок за кроком, зупиняє за лімітом кроків і токенів |
 | Гібридний пошук з доповненою генерацією (RAG) | `src/search/` | знаходить у документах фрагменти, на які звіт мусить послатися |
+
+## Запуск із чистого клону
+
+Потрібні Node ≥ 22.12, npm і [Ollama](https://ollama.com) (запущена).
+
+```bash
+git clone https://github.com/rsukhai/sentari-obd.git
+cd sentari-obd
+npm ci
+ollama pull qwen3:4b                 # ≈ 2,5 ГБ
+ollama pull embeddinggemma-2:270m
+npm run index                        # індекс документів, ≈ 12 с
+npm run dev -- data/sample/eval/q05.csv "Why is my check engine light on, and can I keep driving?"
+```
+
+Останній крок на Mac з GPU триває ≈ 75 с (`docs/traces/demo-run.txt`). Очікуваний результат:
+`STOP`, несправність `misfire`, посилання на джерело.
+
+## Перевірки (без мережі й ключів)
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+```
+
+## Evals
+
+```bash
+npm run evals -- --profile baseline    # миттєво, без моделі
+npm run evals -- --profile retrieval   # пошук, потрібна Ollama
+npm run evals -- --profile local       # 25 випадків, ≈ 30–50 хв
+npm run evals -- --profile report      # перебудувати evals/report.md з evals/results/
+```
+
+Прогін `local` перезаписує `evals/results/local.jsonl`.
+
+### Хмарний профіль
+
+Потрібен ключ безкоштовного рівня Gemini (https://aistudio.google.com/apikey), білінг не
+підключати. Ключ покладіть у `.env.local` (шаблон — `.env.example`):
+
+```bash
+npx tsx --env-file=.env.local evals/run.ts --profile cloud --pause 15
+# квоту вичерпано — продовжити пізніше:
+npx tsx --env-file=.env.local evals/run.ts --profile cloud --pause 15 --resume
+npx tsx --env-file=.env.local src/index.ts data/sample/eval/q05.csv --profile cloud
+```
+
+## Числа (2026-11-29, `qwen3:4b`)
+
+| | Базове рішення | Прогін 1 | Прогін 2 (після виправлення) |
+|---|---|---|---|
+| Повністю правильні | 13/25 (52%) | **16/25 (64%)** | 20/25 (80%) |
+| Правильні відмови | 1/4 | 3/4 | 3/4 |
+| Відповіді з цитатою | 0/21 | 15/21 | 21/21 |
+| Медіана часу | — | 76,3 с | 68,5 с |
+
+**Критерій ≥ 70% незалежним вимірюванням не досягнуто (64%).** Прогін 2 зроблено після
+виправлення, знайденого на цьому ж наборі. Подробиці — [`docs/results.md`](docs/results.md).
+
+## Документи
+
+| Файл | Що там |
+|---|---|
+| [`docs/architecture.md`](docs/architecture.md) | діаграма, контракти, межа недовіреного входу, бюджети |
+| [`docs/results.md`](docs/results.md) | результати й аналіз помилок |
+| [`docs/limits.md`](docs/limits.md) | чого система не робить і чого числа не доводять |
+| [`docs/cost.md`](docs/cost.md) | токени, час, екстраполяція |
+| [`docs/decisions.md`](docs/decisions.md) | рішення, перенесення з лабораторних, ліцензії |
+| [`docs/specs/`](docs/specs) | специфікації змін |
+| [`docs/autonomy-log.md`](docs/autonomy-log.md) | що делеговано агентові й де втручався власник |
+| [`docs/zapyska.md`](docs/zapyska.md) | пояснювальна записка |
+| [`data/README.md`](data/README.md) | джерела й ліцензії даних |

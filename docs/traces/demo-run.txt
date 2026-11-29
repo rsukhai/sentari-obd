@@ -1,0 +1,10 @@
+$ npm run dev -- data/sample/eval/q05.csv "Why is my check engine light on, and can I keep driving?"   (commit 79ad3c0, 2026-11-29)
+STOP — do not keep driving
+Faults: misfire
+
+Your check engine light is on because your engine has multiple cylinder misfires (44 events detected). This causes uneven engine operation and can damage the catalytic converter if ignored. You should stop driving immediately to prevent further damage.
+
+Sources:
+  [catalytic#0018] https://en.wikipedia.org/wiki/Catalytic_converter
+
+model qwen3:4b · steps 4 · tokens in 4410 / out 4960 · 75.4 s · trace reports/2026-11-29T21-57-27-836Z-local.jsonl
