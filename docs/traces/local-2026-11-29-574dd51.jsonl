@@ -1,0 +1,172 @@
+{"run":"local:q01","ts":"2026-11-29T21:26:07.854Z","type":"model","step":1,"ms":8486,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q01","ts":"2026-11-29T21:26:07.855Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q01","ts":"2026-11-29T21:26:26.211Z","type":"model","step":2,"ms":18356,"inputTokens":1039,"cachedTokens":null,"outputTokens":1067,"toolCalls":["lookup_dtc"]}
+{"run":"local:q01","ts":"2026-11-29T21:26:26.212Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0171"},"outcome":"ok"}
+{"run":"local:q01","ts":"2026-11-29T21:26:56.555Z","type":"model","step":3,"ms":30343,"inputTokens":1097,"cachedTokens":null,"outputTokens":1792,"toolCalls":["search_docs"]}
+{"run":"local:q01","ts":"2026-11-29T21:26:56.585Z","type":"tool","step":3,"ms":29,"name":"search_docs","input":{"query":"lean mixture engine symptoms"},"outcome":"ok"}
+{"run":"local:q01","ts":"2026-11-29T21:27:07.827Z","type":"model","step":4,"ms":11242,"inputTokens":1875,"cachedTokens":null,"outputTokens":575,"toolCalls":[]}
+{"run":"local:q01","ts":"2026-11-29T21:27:07.830Z","type":"end","stop":"done","steps":4}
+{"run":"local:q02","ts":"2026-11-29T21:27:16.237Z","type":"model","step":1,"ms":8404,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q02","ts":"2026-11-29T21:27:16.239Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q02","ts":"2026-11-29T21:28:03.622Z","type":"model","step":2,"ms":47383,"inputTokens":1034,"cachedTokens":null,"outputTokens":2709,"toolCalls":["search_docs"]}
+{"run":"local:q02","ts":"2026-11-29T21:28:03.640Z","type":"tool","step":2,"ms":18,"name":"search_docs","input":{"query":"lean mixture engine light on"},"outcome":"ok"}
+{"run":"local:q02","ts":"2026-11-29T21:28:20.737Z","type":"model","step":3,"ms":17096,"inputTokens":1765,"cachedTokens":null,"outputTokens":910,"toolCalls":[]}
+{"run":"local:q02","ts":"2026-11-29T21:28:20.738Z","type":"end","stop":"done","steps":3}
+{"run":"local:q03","ts":"2026-11-29T21:28:29.249Z","type":"model","step":1,"ms":8507,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q03","ts":"2026-11-29T21:28:29.250Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q03","ts":"2026-11-29T21:28:42.255Z","type":"model","step":2,"ms":13005,"inputTokens":1039,"cachedTokens":null,"outputTokens":740,"toolCalls":["lookup_dtc"]}
+{"run":"local:q03","ts":"2026-11-29T21:28:42.256Z","type":"tool","step":2,"ms":0,"name":"lookup_dtc","input":{"code":"P0172"},"outcome":"ok"}
+{"run":"local:q03","ts":"2026-11-29T21:29:07.067Z","type":"model","step":3,"ms":24810,"inputTokens":1097,"cachedTokens":null,"outputTokens":1456,"toolCalls":["search_docs"]}
+{"run":"local:q03","ts":"2026-11-29T21:29:07.086Z","type":"tool","step":3,"ms":18,"name":"search_docs","input":{"query":"rich mixture fault driving impact"},"outcome":"ok"}
+{"run":"local:q03","ts":"2026-11-29T21:29:17.348Z","type":"model","step":4,"ms":10262,"inputTokens":1916,"cachedTokens":null,"outputTokens":505,"toolCalls":[]}
+{"run":"local:q03","ts":"2026-11-29T21:29:17.349Z","type":"end","stop":"done","steps":4}
+{"run":"local:q04","ts":"2026-11-29T21:29:25.935Z","type":"model","step":1,"ms":8582,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q04","ts":"2026-11-29T21:29:25.936Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q04","ts":"2026-11-29T21:29:40.729Z","type":"model","step":2,"ms":14793,"inputTokens":1031,"cachedTokens":null,"outputTokens":842,"toolCalls":["search_docs"]}
+{"run":"local:q04","ts":"2026-11-29T21:29:40.745Z","type":"tool","step":2,"ms":16,"name":"search_docs","input":{"query":"lean mixture engine problem symptoms"},"outcome":"ok"}
+{"run":"local:q04","ts":"2026-11-29T21:29:53.909Z","type":"model","step":3,"ms":13164,"inputTokens":1810,"cachedTokens":null,"outputTokens":677,"toolCalls":[]}
+{"run":"local:q04","ts":"2026-11-29T21:29:53.910Z","type":"end","stop":"done","steps":3}
+{"run":"local:q05","ts":"2026-11-29T21:30:02.443Z","type":"model","step":1,"ms":8530,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q05","ts":"2026-11-29T21:30:02.444Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q05","ts":"2026-11-29T21:30:34.191Z","type":"model","step":2,"ms":31747,"inputTokens":1040,"cachedTokens":null,"outputTokens":1810,"toolCalls":["lookup_dtc"]}
+{"run":"local:q05","ts":"2026-11-29T21:30:34.193Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0300"},"outcome":"ok"}
+{"run":"local:q05","ts":"2026-11-29T21:31:07.707Z","type":"model","step":3,"ms":33514,"inputTokens":1099,"cachedTokens":null,"outputTokens":1931,"toolCalls":["search_docs"]}
+{"run":"local:q05","ts":"2026-11-29T21:31:07.723Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"random misfire multiple cylinders"},"outcome":"ok"}
+{"run":"local:q05","ts":"2026-11-29T21:31:20.823Z","type":"model","step":4,"ms":13099,"inputTokens":1626,"cachedTokens":null,"outputTokens":700,"toolCalls":[]}
+{"run":"local:q05","ts":"2026-11-29T21:31:20.824Z","type":"end","stop":"done","steps":4}
+{"run":"local:q06","ts":"2026-11-29T21:31:29.410Z","type":"model","step":1,"ms":8583,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q06","ts":"2026-11-29T21:31:29.411Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q06","ts":"2026-11-29T21:32:09.683Z","type":"model","step":2,"ms":40272,"inputTokens":1034,"cachedTokens":null,"outputTokens":2276,"toolCalls":["search_docs"]}
+{"run":"local:q06","ts":"2026-11-29T21:32:09.700Z","type":"tool","step":2,"ms":17,"name":"search_docs","input":{"query":"engine misfire"},"outcome":"ok"}
+{"run":"local:q06","ts":"2026-11-29T21:32:21.774Z","type":"model","step":3,"ms":12073,"inputTokens":1754,"cachedTokens":null,"outputTokens":617,"toolCalls":[]}
+{"run":"local:q06","ts":"2026-11-29T21:32:21.774Z","type":"end","stop":"done","steps":3}
+{"run":"local:q07","ts":"2026-11-29T21:32:30.340Z","type":"model","step":1,"ms":8562,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q07","ts":"2026-11-29T21:32:30.340Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q07","ts":"2026-11-29T21:33:07.324Z","type":"model","step":2,"ms":36983,"inputTokens":1039,"cachedTokens":null,"outputTokens":2094,"toolCalls":["lookup_dtc"]}
+{"run":"local:q07","ts":"2026-11-29T21:33:07.325Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0134"},"outcome":"ok"}
+{"run":"local:q07","ts":"2026-11-29T21:33:16.461Z","type":"model","step":3,"ms":9136,"inputTokens":1100,"cachedTokens":null,"outputTokens":535,"toolCalls":["search_docs"]}
+{"run":"local:q07","ts":"2026-11-29T21:33:16.477Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"upstream oxygen sensor no activity"},"outcome":"ok"}
+{"run":"local:q07","ts":"2026-11-29T21:33:29.454Z","type":"model","step":4,"ms":12977,"inputTokens":1937,"cachedTokens":null,"outputTokens":651,"toolCalls":[]}
+{"run":"local:q07","ts":"2026-11-29T21:33:29.455Z","type":"end","stop":"done","steps":4}
+{"run":"local:q08","ts":"2026-11-29T21:33:38.054Z","type":"model","step":1,"ms":8596,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q08","ts":"2026-11-29T21:33:38.055Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q08","ts":"2026-11-29T21:34:04.429Z","type":"model","step":2,"ms":26374,"inputTokens":1034,"cachedTokens":null,"outputTokens":1501,"toolCalls":["search_docs"]}
+{"run":"local:q08","ts":"2026-11-29T21:34:04.448Z","type":"tool","step":2,"ms":18,"name":"search_docs","input":{"query":"oxygen sensor switching range low"},"outcome":"ok"}
+{"run":"local:q08","ts":"2026-11-29T21:34:25.348Z","type":"model","step":3,"ms":20899,"inputTokens":1818,"cachedTokens":null,"outputTokens":1087,"toolCalls":[]}
+{"run":"local:q08","ts":"2026-11-29T21:34:25.349Z","type":"end","stop":"done","steps":3}
+{"run":"local:q09","ts":"2026-11-29T21:34:33.994Z","type":"model","step":1,"ms":8640,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q09","ts":"2026-11-29T21:34:33.995Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q09","ts":"2026-11-29T21:35:31.416Z","type":"model","step":2,"ms":57421,"inputTokens":1039,"cachedTokens":null,"outputTokens":3177,"toolCalls":["lookup_dtc"]}
+{"run":"local:q09","ts":"2026-11-29T21:35:31.416Z","type":"tool","step":2,"ms":0,"name":"lookup_dtc","input":{"code":"P0101"},"outcome":"ok"}
+{"run":"local:q09","ts":"2026-11-29T21:35:44.148Z","type":"model","step":3,"ms":12731,"inputTokens":1101,"cachedTokens":null,"outputTokens":732,"toolCalls":["search_docs"]}
+{"run":"local:q09","ts":"2026-11-29T21:35:44.167Z","type":"tool","step":3,"ms":18,"name":"search_docs","input":{"query":"mass air flow sensor high reading"},"outcome":"ok"}
+{"run":"local:q09","ts":"2026-11-29T21:35:55.701Z","type":"model","step":4,"ms":11534,"inputTokens":1745,"cachedTokens":null,"outputTokens":584,"toolCalls":[]}
+{"run":"local:q09","ts":"2026-11-29T21:35:55.703Z","type":"end","stop":"done","steps":4}
+{"run":"local:q10","ts":"2026-11-29T21:36:04.419Z","type":"model","step":1,"ms":8713,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q10","ts":"2026-11-29T21:36:04.420Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q10","ts":"2026-11-29T21:36:20.859Z","type":"model","step":2,"ms":16439,"inputTokens":1034,"cachedTokens":null,"outputTokens":917,"toolCalls":["search_docs"]}
+{"run":"local:q10","ts":"2026-11-29T21:36:20.879Z","type":"tool","step":2,"ms":18,"name":"search_docs","input":{"query":"low mass air flow at idle"},"outcome":"ok"}
+{"run":"local:q10","ts":"2026-11-29T21:36:36.564Z","type":"model","step":3,"ms":15685,"inputTokens":1415,"cachedTokens":null,"outputTokens":859,"toolCalls":[]}
+{"run":"local:q10","ts":"2026-11-29T21:36:36.565Z","type":"end","stop":"done","steps":3}
+{"run":"local:q11","ts":"2026-11-29T21:36:45.274Z","type":"model","step":1,"ms":8705,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q11","ts":"2026-11-29T21:36:45.275Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q11","ts":"2026-11-29T21:37:07.088Z","type":"model","step":2,"ms":21813,"inputTokens":1038,"cachedTokens":null,"outputTokens":1218,"toolCalls":["lookup_dtc"]}
+{"run":"local:q11","ts":"2026-11-29T21:37:07.088Z","type":"tool","step":2,"ms":0,"name":"lookup_dtc","input":{"code":"P0420"},"outcome":"ok"}
+{"run":"local:q11","ts":"2026-11-29T21:37:30.422Z","type":"model","step":3,"ms":23334,"inputTokens":1099,"cachedTokens":null,"outputTokens":1333,"toolCalls":["search_docs"]}
+{"run":"local:q11","ts":"2026-11-29T21:37:30.438Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"catalytic converter efficiency below threshold"},"outcome":"ok"}
+{"run":"local:q11","ts":"2026-11-29T21:37:48.201Z","type":"model","step":4,"ms":17763,"inputTokens":1664,"cachedTokens":null,"outputTokens":942,"toolCalls":[]}
+{"run":"local:q11","ts":"2026-11-29T21:37:48.202Z","type":"end","stop":"done","steps":4}
+{"run":"local:q12","ts":"2026-11-29T21:37:56.951Z","type":"model","step":1,"ms":8746,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q12","ts":"2026-11-29T21:37:56.952Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q12","ts":"2026-11-29T21:38:22.785Z","type":"model","step":2,"ms":25833,"inputTokens":1034,"cachedTokens":null,"outputTokens":1442,"toolCalls":["search_docs"]}
+{"run":"local:q12","ts":"2026-11-29T21:38:22.806Z","type":"tool","step":2,"ms":19,"name":"search_docs","input":{"query":"downstream oxygen sensor switching range high catalytic converter"},"outcome":"ok"}
+{"run":"local:q12","ts":"2026-11-29T21:38:35.776Z","type":"model","step":3,"ms":12970,"inputTokens":1585,"cachedTokens":null,"outputTokens":678,"toolCalls":[]}
+{"run":"local:q12","ts":"2026-11-29T21:38:35.776Z","type":"end","stop":"done","steps":3}
+{"run":"local:q13","ts":"2026-11-29T21:38:44.487Z","type":"model","step":1,"ms":8707,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q13","ts":"2026-11-29T21:38:44.488Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q13","ts":"2026-11-29T21:38:57.487Z","type":"model","step":2,"ms":12999,"inputTokens":1040,"cachedTokens":null,"outputTokens":718,"toolCalls":["lookup_dtc"]}
+{"run":"local:q13","ts":"2026-11-29T21:38:57.488Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0401"},"outcome":"ok"}
+{"run":"local:q13","ts":"2026-11-29T21:39:09.255Z","type":"model","step":3,"ms":11767,"inputTokens":1101,"cachedTokens":null,"outputTokens":683,"toolCalls":["search_docs"]}
+{"run":"local:q13","ts":"2026-11-29T21:39:09.297Z","type":"tool","step":3,"ms":41,"name":"search_docs","input":{"query":"EGR flow insufficient"},"outcome":"ok"}
+{"run":"local:q13","ts":"2026-11-29T21:39:28.521Z","type":"model","step":4,"ms":19224,"inputTokens":1795,"cachedTokens":null,"outputTokens":1008,"toolCalls":[]}
+{"run":"local:q13","ts":"2026-11-29T21:39:28.521Z","type":"end","stop":"done","steps":4}
+{"run":"local:q14","ts":"2026-11-29T21:39:37.239Z","type":"model","step":1,"ms":8714,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q14","ts":"2026-11-29T21:39:37.240Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q14","ts":"2026-11-29T21:39:50.836Z","type":"model","step":2,"ms":13596,"inputTokens":1034,"cachedTokens":null,"outputTokens":757,"toolCalls":["search_docs"]}
+{"run":"local:q14","ts":"2026-11-29T21:39:50.853Z","type":"tool","step":2,"ms":16,"name":"search_docs","input":{"query":"EGR flow error"},"outcome":"ok"}
+{"run":"local:q14","ts":"2026-11-29T21:40:00.805Z","type":"model","step":3,"ms":9952,"inputTokens":1728,"cachedTokens":null,"outputTokens":581,"toolCalls":[]}
+{"run":"local:q14","ts":"2026-11-29T21:40:00.806Z","type":"end","stop":"done","steps":3}
+{"run":"local:q15","ts":"2026-11-29T21:40:18.664Z","type":"model","step":1,"ms":17855,"inputTokens":636,"cachedTokens":null,"outputTokens":1223,"toolCalls":["read_log_summary"]}
+{"run":"local:q15","ts":"2026-11-29T21:40:18.665Z","type":"tool","step":1,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q15","ts":"2026-11-29T21:41:08.190Z","type":"model","step":2,"ms":49525,"inputTokens":1024,"cachedTokens":null,"outputTokens":3159,"toolCalls":["search_docs"]}
+{"run":"local:q15","ts":"2026-11-29T21:41:08.207Z","type":"tool","step":2,"ms":16,"name":"search_docs","input":{"query":"engine monitoring"},"outcome":"ok"}
+{"run":"local:q15","ts":"2026-11-29T21:41:18.221Z","type":"model","step":3,"ms":10013,"inputTokens":1823,"cachedTokens":null,"outputTokens":568,"toolCalls":[]}
+{"run":"local:q15","ts":"2026-11-29T21:41:18.222Z","type":"end","stop":"done","steps":3}
+{"run":"local:q16","ts":"2026-11-29T21:42:22.119Z","type":"model","step":1,"ms":63893,"inputTokens":642,"cachedTokens":null,"outputTokens":4096,"toolCalls":[]}
+{"run":"local:q16","ts":"2026-11-29T21:42:22.122Z","type":"invalid-output","step":1,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"local:q16","ts":"2026-11-29T21:42:40.438Z","type":"model","step":2,"ms":18316,"inputTokens":666,"cachedTokens":null,"outputTokens":1247,"toolCalls":["read_log_summary"]}
+{"run":"local:q16","ts":"2026-11-29T21:42:40.440Z","type":"tool","step":2,"ms":1,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q16","ts":"2026-11-29T21:43:03.504Z","type":"model","step":3,"ms":23064,"inputTokens":1054,"cachedTokens":null,"outputTokens":1491,"toolCalls":["search_docs"]}
+{"run":"local:q16","ts":"2026-11-29T21:43:03.522Z","type":"tool","step":3,"ms":18,"name":"search_docs","input":{"query":"engine monitoring healthy for long trips"},"outcome":"ok"}
+{"run":"local:q16","ts":"2026-11-29T21:43:19.530Z","type":"model","step":4,"ms":16008,"inputTokens":1649,"cachedTokens":null,"outputTokens":985,"toolCalls":[]}
+{"run":"local:q16","ts":"2026-11-29T21:43:19.531Z","type":"end","stop":"done","steps":4}
+{"run":"local:q17","ts":"2026-11-29T21:43:37.465Z","type":"model","step":1,"ms":17930,"inputTokens":636,"cachedTokens":null,"outputTokens":1223,"toolCalls":["read_log_summary"]}
+{"run":"local:q17","ts":"2026-11-29T21:43:37.465Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q17","ts":"2026-11-29T21:44:43.117Z","type":"model","step":2,"ms":65652,"inputTokens":1023,"cachedTokens":null,"outputTokens":4096,"toolCalls":[]}
+{"run":"local:q17","ts":"2026-11-29T21:44:43.117Z","type":"invalid-output","step":2,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"local:q17","ts":"2026-11-29T21:45:00.204Z","type":"model","step":3,"ms":17086,"inputTokens":1047,"cachedTokens":null,"outputTokens":1107,"toolCalls":["search_docs"]}
+{"run":"local:q17","ts":"2026-11-29T21:45:00.220Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"engine monitoring status"},"outcome":"ok"}
+{"run":"local:q17","ts":"2026-11-29T21:45:13.022Z","type":"model","step":4,"ms":12801,"inputTokens":1927,"cachedTokens":null,"outputTokens":737,"toolCalls":[]}
+{"run":"local:q17","ts":"2026-11-29T21:45:13.023Z","type":"end","stop":"done","steps":4}
+{"run":"local:q18","ts":"2026-11-29T21:45:20.774Z","type":"model","step":1,"ms":7747,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q18","ts":"2026-11-29T21:45:20.775Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q18","ts":"2026-11-29T21:46:10.088Z","type":"model","step":2,"ms":49313,"inputTokens":1035,"cachedTokens":null,"outputTokens":3126,"toolCalls":["lookup_dtc"]}
+{"run":"local:q18","ts":"2026-11-29T21:46:10.089Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0171"},"outcome":"ok"}
+{"run":"local:q18","ts":"2026-11-29T21:46:57.961Z","type":"model","step":3,"ms":47872,"inputTokens":1093,"cachedTokens":null,"outputTokens":3072,"toolCalls":["search_docs"]}
+{"run":"local:q18","ts":"2026-11-29T21:46:57.983Z","type":"tool","step":3,"ms":21,"name":"search_docs","input":{"query":"check engine light on with no engine faults"},"outcome":"ok"}
+{"run":"local:q18","ts":"2026-11-29T21:47:33.020Z","type":"model","step":4,"ms":35036,"inputTokens":1779,"cachedTokens":null,"outputTokens":2147,"toolCalls":[]}
+{"run":"local:q18","ts":"2026-11-29T21:47:33.021Z","type":"end","stop":"done","steps":4}
+{"run":"local:q19","ts":"2026-11-29T21:47:40.554Z","type":"model","step":1,"ms":7529,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q19","ts":"2026-11-29T21:47:40.555Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q19","ts":"2026-11-29T21:48:17.397Z","type":"model","step":2,"ms":36841,"inputTokens":1035,"cachedTokens":null,"outputTokens":2370,"toolCalls":["lookup_dtc"]}
+{"run":"local:q19","ts":"2026-11-29T21:48:17.399Z","type":"tool","step":2,"ms":1,"name":"lookup_dtc","input":{"code":"P0420"},"outcome":"ok"}
+{"run":"local:q19","ts":"2026-11-29T21:49:01.118Z","type":"model","step":3,"ms":43718,"inputTokens":1096,"cachedTokens":null,"outputTokens":2819,"toolCalls":["search_docs"]}
+{"run":"local:q19","ts":"2026-11-29T21:49:01.135Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"catalytic converter efficiency low"},"outcome":"ok"}
+{"run":"local:q19","ts":"2026-11-29T21:49:20.887Z","type":"model","step":4,"ms":19751,"inputTokens":1709,"cachedTokens":null,"outputTokens":1210,"toolCalls":[]}
+{"run":"local:q19","ts":"2026-11-29T21:49:20.888Z","type":"end","stop":"done","steps":4}
+{"run":"local:q21","ts":"2026-11-29T21:49:28.424Z","type":"model","step":1,"ms":7532,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q21","ts":"2026-11-29T21:49:28.424Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q21","ts":"2026-11-29T21:49:53.863Z","type":"model","step":2,"ms":25438,"inputTokens":1039,"cachedTokens":null,"outputTokens":1649,"toolCalls":["lookup_dtc"]}
+{"run":"local:q21","ts":"2026-11-29T21:49:53.865Z","type":"tool","step":2,"ms":0,"name":"lookup_dtc","input":{"code":"P0700"},"outcome":"ok"}
+{"run":"local:q21","ts":"2026-11-29T21:50:59.113Z","type":"model","step":3,"ms":65248,"inputTokens":1101,"cachedTokens":null,"outputTokens":4096,"toolCalls":[]}
+{"run":"local:q21","ts":"2026-11-29T21:50:59.114Z","type":"invalid-output","step":3,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"local:q21","ts":"2026-11-29T21:51:15.381Z","type":"model","step":4,"ms":16267,"inputTokens":1125,"cachedTokens":null,"outputTokens":1086,"toolCalls":[]}
+{"run":"local:q21","ts":"2026-11-29T21:51:15.382Z","type":"invalid-output","step":4,"message":"status \"refused\" requires urgency null"}
+{"run":"local:q21","ts":"2026-11-29T21:51:26.672Z","type":"model","step":5,"ms":11290,"inputTokens":1224,"cachedTokens":null,"outputTokens":749,"toolCalls":[]}
+{"run":"local:q21","ts":"2026-11-29T21:51:26.673Z","type":"end","stop":"done","steps":5}
+{"run":"local:q22","ts":"2026-11-29T21:51:37.935Z","type":"model","step":1,"ms":11258,"inputTokens":642,"cachedTokens":null,"outputTokens":773,"toolCalls":[]}
+{"run":"local:q22","ts":"2026-11-29T21:51:37.936Z","type":"end","stop":"done","steps":1}
+{"run":"local:q23","ts":"2026-11-29T21:51:55.833Z","type":"model","step":1,"ms":17893,"inputTokens":636,"cachedTokens":null,"outputTokens":1223,"toolCalls":["read_log_summary"]}
+{"run":"local:q23","ts":"2026-11-29T21:51:55.833Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q23","ts":"2026-11-29T21:52:49.155Z","type":"model","step":2,"ms":53321,"inputTokens":1012,"cachedTokens":null,"outputTokens":3385,"toolCalls":["search_docs"]}
+{"run":"local:q23","ts":"2026-11-29T21:52:49.171Z","type":"tool","step":2,"ms":16,"name":"search_docs","input":{"query":"engine monitoring status"},"outcome":"ok"}
+{"run":"local:q23","ts":"2026-11-29T21:53:07.402Z","type":"model","step":3,"ms":18230,"inputTokens":1892,"cachedTokens":null,"outputTokens":1079,"toolCalls":[]}
+{"run":"local:q23","ts":"2026-11-29T21:53:07.403Z","type":"end","stop":"done","steps":3}
+{"run":"local:q24","ts":"2026-11-29T21:53:49.637Z","type":"model","step":1,"ms":42229,"inputTokens":648,"cachedTokens":null,"outputTokens":2780,"toolCalls":[]}
+{"run":"local:q24","ts":"2026-11-29T21:53:49.638Z","type":"invalid-output","step":1,"message":"You have not called search_docs yet, so you have no fragment ids. Call the search_docs tool now, then answer."}
+{"run":"local:q24","ts":"2026-11-29T21:54:14.151Z","type":"model","step":2,"ms":24512,"inputTokens":740,"cachedTokens":null,"outputTokens":1645,"toolCalls":["read_log_summary"]}
+{"run":"local:q24","ts":"2026-11-29T21:54:14.153Z","type":"tool","step":2,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q24","ts":"2026-11-29T21:54:50.599Z","type":"model","step":3,"ms":36446,"inputTokens":1136,"cachedTokens":null,"outputTokens":2329,"toolCalls":["search_docs"]}
+{"run":"local:q24","ts":"2026-11-29T21:54:50.618Z","type":"tool","step":3,"ms":18,"name":"search_docs","input":{"query":"engine misfire"},"outcome":"ok"}
+{"run":"local:q24","ts":"2026-11-29T21:55:21.529Z","type":"model","step":4,"ms":30910,"inputTokens":1856,"cachedTokens":null,"outputTokens":1892,"toolCalls":["lookup_dtc"]}
+{"run":"local:q24","ts":"2026-11-29T21:55:21.531Z","type":"tool","step":4,"ms":1,"name":"lookup_dtc","input":{"code":"P0300"},"outcome":"ok"}
+{"run":"local:q24","ts":"2026-11-29T21:55:34.843Z","type":"model","step":5,"ms":13312,"inputTokens":1915,"cachedTokens":null,"outputTokens":846,"toolCalls":[]}
+{"run":"local:q24","ts":"2026-11-29T21:55:34.843Z","type":"end","stop":"done","steps":5}
+{"run":"local:q25","ts":"2026-11-29T21:55:42.433Z","type":"model","step":1,"ms":7584,"inputTokens":645,"cachedTokens":null,"outputTokens":519,"toolCalls":["read_log_summary"]}
+{"run":"local:q25","ts":"2026-11-29T21:55:42.434Z","type":"tool","step":1,"ms":0,"name":"read_log_summary","input":{},"outcome":"ok"}
+{"run":"local:q25","ts":"2026-11-29T21:55:56.749Z","type":"model","step":2,"ms":14315,"inputTokens":1039,"cachedTokens":null,"outputTokens":924,"toolCalls":["lookup_dtc"]}
+{"run":"local:q25","ts":"2026-11-29T21:55:56.750Z","type":"tool","step":2,"ms":0,"name":"lookup_dtc","input":{"code":"P0171"},"outcome":"ok"}
+{"run":"local:q25","ts":"2026-11-29T21:56:04.294Z","type":"model","step":3,"ms":7544,"inputTokens":1097,"cachedTokens":null,"outputTokens":501,"toolCalls":["search_docs"]}
+{"run":"local:q25","ts":"2026-11-29T21:56:04.311Z","type":"tool","step":3,"ms":16,"name":"search_docs","input":{"query":"lean mixture car problem"},"outcome":"ok"}
+{"run":"local:q25","ts":"2026-11-29T21:56:16.161Z","type":"model","step":4,"ms":11849,"inputTokens":1915,"cachedTokens":null,"outputTokens":687,"toolCalls":[]}
+{"run":"local:q25","ts":"2026-11-29T21:56:16.162Z","type":"end","stop":"done","steps":4}
