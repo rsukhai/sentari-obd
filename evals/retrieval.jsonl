@@ -1,0 +1,14 @@
+{"id": "r01", "query": "lean air fuel mixture symptoms", "relevant": ["afr", "o2-sensor", "fuel-injection", "maf"]}
+{"id": "r02", "query": "long term fuel trim positive too much air", "relevant": ["afr", "o2-sensor", "fuel-injection", "maf", "obd-pids"]}
+{"id": "r03", "query": "rich mixture too much fuel", "relevant": ["afr", "o2-sensor", "fuel-injection"]}
+{"id": "r04", "query": "what happens when engine runs rich", "relevant": ["afr", "o2-sensor", "fuel-injection", "catalytic"]}
+{"id": "r05", "query": "engine misfire causes spark", "relevant": ["spark-plug", "ignition-coil"]}
+{"id": "r06", "query": "unburned fuel damages catalytic converter", "relevant": ["catalytic"]}
+{"id": "r07", "query": "oxygen sensor failure", "relevant": ["o2-sensor"]}
+{"id": "r08", "query": "lambda probe voltage switching", "relevant": ["o2-sensor"]}
+{"id": "r09", "query": "mass air flow sensor contamination", "relevant": ["maf"]}
+{"id": "r10", "query": "how air mass is measured in intake", "relevant": ["maf", "map-sensor"]}
+{"id": "r11", "query": "catalytic converter efficiency downstream sensor", "relevant": ["catalytic", "o2-sensor"]}
+{"id": "r12", "query": "catalyst poisoning", "relevant": ["catalytic"]}
+{"id": "r13", "query": "exhaust gas recirculation valve stuck", "relevant": ["egr"]}
+{"id": "r14", "query": "why recirculate exhaust gas NOx reduction", "relevant": ["egr"]}
