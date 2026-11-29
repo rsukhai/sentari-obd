@@ -58,8 +58,8 @@ export function ollamaModel(o: { baseUrl: string; model: string; fetch?: Fetch }
       {
         model: o.model,
         stream: false,
-        think: false,
-        options: { temperature: 0, seed: 1, num_ctx: 8192, num_predict: 1024 },
+        think: true, // без цього qwen3 міркує просто в тексті відповіді (docs/decisions.md, D7)
+        options: { temperature: 0, seed: 1, num_ctx: 8192, num_predict: 4096 },
         messages: [{ role: 'system', content: system }, ...messages.map(toOllama)],
         tools: toolList(tools),
       },

@@ -1,0 +1,15 @@
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:21:41.945Z","type":"model","step":1,"ms":26814,"inputTokens":628,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:21:41.948Z","type":"invalid-output","step":1,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:21:58.944Z","type":"model","step":2,"ms":16996,"inputTokens":1683,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:21:58.945Z","type":"invalid-output","step":2,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:16.648Z","type":"model","step":3,"ms":17703,"inputTokens":2739,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:16.649Z","type":"invalid-output","step":3,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:35.258Z","type":"model","step":4,"ms":18609,"inputTokens":3795,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:35.259Z","type":"invalid-output","step":4,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:54.750Z","type":"model","step":5,"ms":19491,"inputTokens":4851,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:22:54.751Z","type":"invalid-output","step":5,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:23:15.269Z","type":"model","step":6,"ms":20518,"inputTokens":5907,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:23:15.271Z","type":"invalid-output","step":6,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:23:36.591Z","type":"model","step":7,"ms":21320,"inputTokens":6963,"cachedTokens":null,"outputTokens":1024,"toolCalls":[]}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:23:36.592Z","type":"invalid-output","step":7,"message":"✖ Invalid input: expected object, received undefined"}
+{"run":"2026-11-29T20-21-15-107Z-local","ts":"2026-11-29T20:23:36.592Z","type":"end","stop":"token-budget","steps":7}
