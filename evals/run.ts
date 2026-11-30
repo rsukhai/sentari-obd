@@ -31,6 +31,8 @@ import {
 
 const RESULTS = 'evals/results';
 const file = (name: string) => `${RESULTS}/${name}.jsonl`;
+/** Вибірковий прогін (--only) пише в reports/ і не чіпає збережені результати. */
+const partialFile = (name: string) => `reports/evals-${name}-partial.jsonl`;
 const today = new Date().toISOString().slice(0, 10);
 
 /** Коміт коду, яким міряли. Незакомічені зміни коду чи набору позначаються. */
@@ -54,7 +56,7 @@ function writeReport(): void {
   writeFileSync('evals/report.md', renderReport(runs, retrieval));
 }
 
-function runBaseline(queries: readonly Query[]): void {
+function runBaseline(queries: readonly Query[], out: string): void {
   const at = commit();
   const rows = queries.map((q): Row => {
     const text = readFileSync(splitQuery(q.query).log, 'utf8');
@@ -68,17 +70,19 @@ function runBaseline(queries: readonly Query[]): void {
       ms: 0, steps: 0, toolCalls: 0, invalidOutputs: 0, inputTokens: 0, cachedTokens: null, outputTokens: 0, listUsd: 0,
     };
   });
-  writeFileSync(file('baseline'), rows.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  writeFileSync(out, rows.map((r) => `${JSON.stringify(r)}\n`).join(''));
 }
 
-async function runModel(profile: Profile, queries: readonly Query[], resume: boolean, pauseMs: number): Promise<void> {
+async function runModel(profile: Profile, queries: readonly Query[], resume: boolean, pauseMs: number, partial: boolean): Promise<void> {
   const { model, spec } = createModel(profile);
   const search = createDocsSearch();
   const at = commit();
   // квотні рядки при --resume проганяються знову
-  const kept = resume ? readRows(profile).filter((r) => r.got !== 'none:quota') : [];
-  writeFileSync(file(profile), kept.map((r) => `${JSON.stringify(r)}\n`).join(''));
-  const traceFile = `docs/traces/${profile}-${today}-${at.replace('+dirty', '-dirty')}.jsonl`;
+  const kept = resume && !partial ? readRows(profile).filter((r) => r.got !== 'none:quota') : [];
+  const out = partial ? partialFile(profile) : file(profile);
+  writeFileSync(out, kept.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  const stem = `${profile}-${today}-${at.replace('+dirty', '-dirty')}`;
+  const traceFile = partial ? `reports/${stem}-partial.jsonl` : `docs/traces/${stem}.jsonl`;
 
   for (const q of queries) {
     if (kept.some((r) => r.id === q.id)) continue;
@@ -98,7 +102,7 @@ async function runModel(profile: Profile, queries: readonly Query[], resume: boo
       steps: stats?.steps ?? 0, toolCalls: trace.events.filter((e) => e.type === 'tool').length,
       invalidOutputs: stats?.invalidOutputs ?? 0, ...usage, listUsd: priceUsd(spec, usage),
     };
-    appendFileSync(file(profile), `${JSON.stringify(row)}\n`);
+    appendFileSync(out, `${JSON.stringify(row)}\n`);
     console.log(`${q.id} ${row.correct ? 'ok  ' : 'FAIL'} ${(ms / 1000).toFixed(0)}s ${JSON.stringify(got)}`);
     if (result.kind === 'stopped' && result.quota) {
       console.log('Квоту вичерпано: продовжіть пізніше з --resume.');
@@ -139,14 +143,20 @@ async function main(): Promise<void> {
     },
   });
   mkdirSync(RESULTS, { recursive: true });
+  mkdirSync('reports', { recursive: true });
   const all = parseQueries(readFileSync('evals/queries.jsonl', 'utf8'));
   const only = values.only?.split(',');
   const queries = only ? all.filter((q) => only.includes(q.id)) : all;
   const profile = values.profile;
-  if (profile === 'baseline') runBaseline(queries);
-  else if (profile === 'local' || profile === 'cloud') await runModel(profile, queries, values.resume, Number(values.pause) * 1000);
+  const partial = only !== undefined;
+  if (profile === 'baseline') runBaseline(queries, partial ? partialFile('baseline') : file('baseline'));
+  else if (profile === 'local' || profile === 'cloud') await runModel(profile, queries, values.resume, Number(values.pause) * 1000, partial);
   else if (profile === 'retrieval') await runRetrieval();
   else if (profile !== 'report') throw new Error(`невідомий профіль ${profile}`);
+  if (partial) {
+    console.log('Вибірковий прогін: результати в reports/, evals/report.md не змінено');
+    return;
+  }
   writeReport();
   console.log('evals/report.md оновлено');
 }

@@ -1,17 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
 import { SYSTEM_PROMPT } from '../src/structured/prompt';
-import { validateReport } from '../src/structured/report';
+import { requiredUrgency, validateReport } from '../src/structured/report';
 import { createTools } from '../src/structured/tools';
+import { parseLog } from '../src/obd/parse';
 import { summarize } from '../src/obd/summary';
 
 const served = new Set(['egr#0001']);
+const facts = { hasCodes: true, misfireInData: false };
 const good = { status: 'diagnosed', faults: ['egr_flow'], urgency: 'soon', explanation: 'x', citations: ['egr#0001'] };
-const check = (patch: object) => validateReport(JSON.stringify({ ...good, ...patch }), served);
+const check = (patch: object, f = facts) => validateReport(JSON.stringify({ ...good, ...patch }), served, f);
 
 describe('звіт', () => {
   test('приймається, зокрема в блоці ```json і з id у дужках', () => {
-    const r = validateReport('```json\n' + JSON.stringify({ ...good, citations: ['[egr#0001]'] }) + '\n```', served);
+    const r = validateReport('```json\n' + JSON.stringify({ ...good, citations: ['[egr#0001]'] }) + '\n```', served, facts);
     expect(r).toMatchObject({ ok: true, value: { citations: ['egr#0001'] } });
   });
 
@@ -27,7 +30,7 @@ describe('звіт', () => {
   });
 
   test('не JSON відхиляється', () => {
-    expect(validateReport('the car is fine', served).ok).toBe(false);
+    expect(validateReport('the car is fine', served, facts).ok).toBe(false);
   });
 });
 
@@ -37,9 +40,48 @@ describe('регресія прогону 1', () => {
   });
 
   test('без жодного пошуку відхилення велить викликати search_docs', () => {
-    const r = validateReport(JSON.stringify(good), new Set());
+    const r = validateReport(JSON.stringify(good), new Set(), facts);
     expect(r).toMatchObject({ ok: false });
     if (!r.ok) expect(r.message).toContain('Call the search_docs tool');
+  });
+});
+
+describe('правило терміновості (спец. 06)', () => {
+  const misfire = { hasCodes: false, misfireInData: true };
+
+  test('misfire + ok відхиляється з названою терміновістю', () => {
+    const r = check({ faults: ['misfire'], urgency: 'ok' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.message).toContain('urgency must be "stop"');
+  });
+
+  test('пропуски в даних не дають сказати «їдьте далі», навіть якщо модель їх не назвала', () => {
+    expect(check({ faults: [], urgency: 'ok' }, misfire).ok).toBe(false);
+    expect(check({ faults: ['misfire'], urgency: 'stop' }, misfire).ok).toBe(true);
+  });
+
+  test('збережений код без несправності — soon, без коду — ok', () => {
+    expect(check({ faults: [], urgency: 'soon' }).ok).toBe(true);
+    expect(check({ faults: [], urgency: 'ok' }, { hasCodes: false, misfireInData: false }).ok).toBe(true);
+    expect(check({ faults: [], urgency: 'stop' }).ok).toBe(false);
+  });
+
+  test('жодна записана відповідь прогонів не порушує правило', () => {
+    for (const name of ['local-v1', 'local']) {
+      for (const line of readFileSync(`evals/results/${name}.jsonl`, 'utf8').trim().split('\n')) {
+        const row = JSON.parse(line) as { id: string; got: string | string[] };
+        if (typeof row.got === 'string') continue;
+        const parsed = parseLog(readFileSync(`data/sample/eval/${row.id}.csv`, 'utf8'));
+        if (!parsed.ok) continue;
+        const summary = summarize(parsed.log);
+        const faults = row.got.filter((g) => g.startsWith('fault:')).map((g) => g.slice(6));
+        const required = requiredUrgency(faults, {
+          hasCodes: summary.dtcs.length > 0,
+          misfireInData: summary.metrics.some((m) => m.name === 'misfires_new' && m.status === 'high'),
+        });
+        expect(row.got, `${name} ${row.id}`).toContain(`urgency:${required}`);
+      }
+    }
   });
 });
 

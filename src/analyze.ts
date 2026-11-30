@@ -4,7 +4,7 @@
  */
 import { runAgentLoop, type Model } from './agent-loop/loop';
 import type { Usage } from './cost';
-import { parseLog, type ParseErrorKind } from './obd/parse';
+import { LIMITS, parseLog, type ParseErrorKind } from './obd/parse';
 import { summarize } from './obd/summary';
 import type { Searcher } from './search';
 import { SYSTEM_PROMPT } from './structured/prompt';
@@ -47,18 +47,23 @@ export async function analyze(o: AnalyzeOptions): Promise<Analysis> {
     // замало даних — відмова без виклику моделі
     return {
       kind: 'report',
-      report: { status: 'refused', faults: [], urgency: null, explanation: `Not enough data in the log: ${parsed.error.message}.`, citations: [] },
+      report: { status: 'refused', faults: [], urgency: null, explanation: `Not enough data in the log: at least ${LIMITS.minRows} rows are needed.`, citations: [] },
       stats: NO_STATS,
     };
   }
 
   const served = new Set<string>();
+  const summary = summarize(parsed.log);
+  const facts = {
+    hasCodes: summary.dtcs.length > 0,
+    misfireInData: summary.metrics.some((m) => m.name === 'misfires_new' && m.status === 'high'),
+  };
   const result = await runAgentLoop<Report>({
     model: o.model,
-    tools: createTools({ summary: summarize(parsed.log), search: o.search, served }),
+    tools: createTools({ summary, search: o.search, served }),
     system: SYSTEM_PROMPT,
     task: `Driver's question: ${o.question}`,
-    validate: (text) => validateReport(text, served),
+    validate: (text) => validateReport(text, served, facts),
     maxSteps: o.maxSteps ?? BUDGET.maxSteps,
     tokenBudget: o.tokenBudget ?? BUDGET.tokenBudget,
     trace: o.trace,

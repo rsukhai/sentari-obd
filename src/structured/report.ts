@@ -28,8 +28,20 @@ export function extractJson(text: string): unknown {
   }
 }
 
+/** Те з логу, від чого залежить терміновість. */
+export interface LogFacts {
+  readonly hasCodes: boolean;
+  /** Ознака пропусків запалювання вища за норму. */
+  readonly misfireInData: boolean;
+}
+
+export function requiredUrgency(faults: readonly string[], facts: LogFacts): 'ok' | 'soon' | 'stop' {
+  if (facts.misfireInData || faults.includes('misfire')) return 'stop';
+  return faults.length > 0 || facts.hasCodes ? 'soon' : 'ok';
+}
+
 /** `served` — id фрагментів, які пошук справді видав у цьому прогоні. */
-export function validateReport(text: string, served: ReadonlySet<string>): Validation<Report> {
+export function validateReport(text: string, served: ReadonlySet<string>, facts: LogFacts): Validation<Report> {
   const parsed = ReportSchema.safeParse(extractJson(text));
   if (!parsed.success) return { ok: false, message: z.prettifyError(parsed.error) };
   const r = parsed.data;
@@ -40,7 +52,11 @@ export function validateReport(text: string, served: ReadonlySet<string>): Valid
     return { ok: false, message: 'You have not called search_docs yet, so you have no fragment ids. Call the search_docs tool now, then answer.' };
   }
   if (r.status === 'diagnosed') {
-    if (r.urgency === null) problems.push('status "diagnosed" requires urgency');
+    // правило безпеки перевіряє код, а не лише інструкція моделі
+    const urgency = requiredUrgency(r.faults, facts);
+    if (r.urgency !== urgency) {
+      problems.push(`urgency must be "${urgency}": "stop" when there is a misfire, else "soon" when there is a fault or a stored code, else "ok"`);
+    }
     if (citations.length === 0) problems.push('status "diagnosed" requires at least one citation: call search_docs and cite a fragment id');
     for (const id of citations) {
       if (!served.has(id)) problems.push(`citation "${id}" was never returned by search_docs`);

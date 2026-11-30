@@ -40,7 +40,9 @@ export type ParseResult =
   | { readonly ok: true; readonly log: ObdLog }
   | { readonly ok: false; readonly error: { readonly kind: ParseErrorKind; readonly message: string } };
 
-const DTC_LINE = /^#\s*dtc:\s*([PCBU][0-9A-F]{4})\s*$/i;
+const DTC_LINE = /^#\s*dtc\s*:(.*)$/i;
+/** Усі коди в рядку; приписки на кшталт «(pending)» далі не проходять. */
+const DTC_CODE = /\b[PCBU][0-9A-F]{4}\b/gi;
 const NUMBER = /^-?\d+(\.\d+)?$/;
 
 const fail = (kind: ParseErrorKind, message: string): ParseResult => ({ ok: false, error: { kind, message } });
@@ -55,8 +57,13 @@ export function parseLog(text: string): ParseResult {
     const line = raw.trim();
     if (line === '') continue;
     if (line.startsWith('#')) {
-      const code = DTC_LINE.exec(line)?.[1];
-      if (code) dtcs.add(code.toUpperCase());
+      const rest = DTC_LINE.exec(line)?.[1];
+      if (rest !== undefined) {
+        const codes = rest.match(DTC_CODE);
+        // мовчки загубити код не можна: водій вирішив би, що кодів немає
+        if (!codes) return fail('bad-format', 'рядок "# dtc:" без жодного коду');
+        for (const code of codes) dtcs.add(code.toUpperCase());
+      }
       continue;
     }
     data.push(line);
