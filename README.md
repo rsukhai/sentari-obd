@@ -120,5 +120,5 @@ npx tsx --env-file=.env.local src/index.ts data/sample/eval/q05.csv --profile cl
 | [`docs/decisions.md`](docs/decisions.md) | рішення, перенесення з лабораторних, ліцензії |
 | [`docs/specs/`](docs/specs) | специфікації змін |
 | [`docs/autonomy-log.md`](docs/autonomy-log.md) | що делеговано агентові й де втручався власник |
-| [`docs/zapyska.md`](docs/zapyska.md) | пояснювальна записка |
+| [`docs/zapyska.docx`](docs/zapyska.docx) | пояснювальна записка (Word); текст — [`docs/zapyska.md`](docs/zapyska.md) |
 | [`data/README.md`](data/README.md) | джерела й ліцензії даних |
