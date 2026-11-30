@@ -23,6 +23,8 @@ Sentari OBD: асистент, який читає лог автомобіля, 
 - `docs/autonomy-log.md`: лише дописувати нові записи.
 - `package-lock.json`: тільки через `npm install`.
 
+Частину цих заборон тримає `.claude/settings.json`.
+
 ## Дозволи
 
 - `git push` — з дозволу власника (2026-11-29 дано дозвіл пушити в `rsukhai/sentari-obd`

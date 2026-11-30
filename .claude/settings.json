@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Edit(./.env)",
+      "Edit(./.env.local)",
+      "Edit(./evals/queries.jsonl)",
+      "Edit(./evals/retrieval.jsonl)",
+      "Edit(./evals/results/**)",
+      "Edit(./evals/report.md)",
+      "Edit(./docs/traces/**)",
+      "Edit(./package-lock.json)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
